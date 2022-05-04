@@ -1,5 +1,5 @@
 /* eslint-disable react/destructuring-assignment */
-import { Fragment, useState, useEffect } from 'react';
+import { Fragment } from 'react';
 import { Dialog, Transition } from '@headlessui/react';
 import { ExclamationIcon, XIcon } from '@heroicons/react/outline';
 
@@ -78,7 +78,7 @@ export default function DeleteAccountModal({ open, setOpen }) {
                     className="inline-flex w-full justify-center rounded-md border border-transparent bg-red-600 px-4 py-2 text-base font-medium text-white shadow-sm hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 sm:ml-3 sm:w-auto sm:text-sm"
                     onClick={() => setOpen(false)}
                   >
-                    Deactivate
+                    Delete
                   </button>
                   <button
                     type="button"
