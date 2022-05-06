@@ -15,5 +15,13 @@ export default async function handler(req, res) {
     customer: profile.stripe_customer,
     type: 'card',
   });
-  res.status(200).json({ payment_methods: paymentMethods.data });
+  res.status(200).json({
+    payment_methods: paymentMethods.data.map(
+      ({ id, card: { brand, last4 } }) => ({
+        brand,
+        last4,
+        id,
+      })
+    ),
+  });
 }
