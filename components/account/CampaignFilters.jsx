@@ -35,7 +35,7 @@ const filterTypes = [
 const sortOptions = [
   {
     label: 'Date Created',
-    value: ['created_at', { ascending: true }],
+    value: ['created_at', { ascending: false }],
     current: true,
   },
   {
