@@ -389,7 +389,7 @@ export default function MyCampaigns() {
           ))}
 
         {isGettingCampaigns && (
-          <div className="mt-5 border-t border-gray-200">
+          <div className="border-t border-gray-200 pt-5">
             <div className="divide-y divide-gray-200">
               <div className="py-4 text-center sm:py-5">
                 <div className="text-sm font-medium text-gray-500">
@@ -400,48 +400,47 @@ export default function MyCampaigns() {
           </div>
         )}
 
-        {campaigns?.length === 0 && (
-          <div className="mt-5 border-t border-gray-200">
+        {!isGettingCampaigns && campaigns?.length === 0 && (
+          <div className="border-t border-gray-200">
             <div className="divide-y divide-gray-200">
               <div className="py-4 text-center sm:py-5">
                 <div className="text-sm font-medium text-gray-500">
-                  {!isGettingCampaigns &&
-                    (user.can_create_campaigns ? (
-                      <>
-                        No campaigns found.{' '}
-                        {Object.keys(filters).length === 0 &&
-                          !isGettingCampaigns && (
-                            <>
-                              <MyLink href="/create-campaign">
-                                <button
-                                  type="button"
-                                  className="inline-flex items-center rounded-md border border-transparent bg-yellow-100 px-2 py-1 text-sm font-medium leading-4 text-yellow-700 hover:bg-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2"
-                                >
-                                  Create a Campaign
-                                </button>
-                              </MyLink>{' '}
-                              to get started.
-                            </>
-                          )}
-                      </>
-                    ) : (
-                      <>
-                        You need to{' '}
-                        <MyLink
-                          href="/api/account/stripe-onboarding"
-                          target="_blank"
-                          rel="noreferrer"
+                  {user.can_create_campaigns ? (
+                    <>
+                      No campaigns found.{' '}
+                      {Object.keys(filters).length === 0 &&
+                        !isGettingCampaigns && (
+                          <>
+                            <MyLink href="/create-campaign">
+                              <button
+                                type="button"
+                                className="inline-flex items-center rounded-md border border-transparent bg-yellow-100 px-2 py-1 text-sm font-medium leading-4 text-yellow-700 hover:bg-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-500 focus:ring-offset-2"
+                              >
+                                Create a Campaign
+                              </button>
+                            </MyLink>{' '}
+                            to get started.
+                          </>
+                        )}
+                    </>
+                  ) : (
+                    <>
+                      You need to{' '}
+                      <MyLink
+                        href="/api/account/stripe-onboarding"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <button
+                          type="button"
+                          className="inline-flex items-center rounded-md border border-transparent bg-indigo-100 px-2 py-1 text-sm font-medium leading-4 text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                         >
-                          <button
-                            type="button"
-                            className="inline-flex items-center rounded-md border border-transparent bg-indigo-100 px-2 py-1 text-sm font-medium leading-4 text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
-                          >
-                            set up your Stripe Account
-                          </button>
-                        </MyLink>{' '}
-                        before you can create a campaign.
-                      </>
-                    ))}
+                          set up your Stripe Account
+                        </button>
+                      </MyLink>{' '}
+                      before you can create a campaign.
+                    </>
+                  )}
                 </div>
               </div>
             </div>
